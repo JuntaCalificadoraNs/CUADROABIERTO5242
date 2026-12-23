@@ -109,8 +109,9 @@
             <option>Campo Quijano</option>
             <option>El Carril</option>
             <option>Chicoana</option>
-            <option>Otra localidad</option>
+            <option value="Otra">Otra localidad</option>
           </select>
+          <input type="text" id="otraLocalidad" placeholder="Escriba su localidad" style="display:none; margin-top:8px;" />
         </div>
       </div>
 
@@ -173,6 +174,22 @@
       }
     });
 
+    // Mostrar/ocultar campo editable si elige "Otra localidad"
+    const selectLoc = document.getElementById('localidad');
+    const inputOtraLoc = document.getElementById('otraLocalidad');
+
+    selectLoc.addEventListener('change', () => {
+      if (selectLoc.value === 'Otra') {
+        inputOtraLoc.style.display = 'block';
+        inputOtraLoc.required = true;
+        inputOtraLoc.focus();
+      } else {
+        inputOtraLoc.style.display = 'none';
+        inputOtraLoc.required = false;
+        inputOtraLoc.value = '';
+      }
+    });
+
     document.getElementById('formInscripcion').addEventListener('submit', async (e) => {
       e.preventDefault();
       const estado = document.getElementById('estado');
@@ -200,7 +217,7 @@
         dni: document.getElementById('dni').value,
         telefono: document.getElementById('telefono').value,
         correo: document.getElementById('correo').value,
-        localidad: document.getElementById('localidad').value,
+        localidad: selectLoc.value === 'Otra' ? inputOtraLoc.value.trim() : selectLoc.value,
         domicilio: document.getElementById('domicilio').value,
         titulo: document.getElementById('titulo').value,
         espacios: seleccionados
@@ -222,6 +239,8 @@
           estado.innerHTML = `<strong>¡Inscripción registrada con éxito!</strong><br>${json.mensaje}<br>Comprobante de referencia: <strong>${json.comprobante}</strong>`;
           e.target.reset();
           document.querySelectorAll('.val-input').forEach(i => i.disabled = true);
+          inputOtraLoc.style.display = 'none';
+          inputOtraLoc.required = false;
         } else {
           estado.className = 'err';
           estado.textContent = json.error || 'No se pudo registrar la inscripción.';
