@@ -17,7 +17,7 @@
     * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
     body { margin: 0; background: var(--fondo); color: var(--texto); padding: 16px; }
     .card {
-      max-width: 760px; margin: 0 auto; background: #fff;
+      max-width: 780px; margin: 0 auto; background: #fff;
       border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.08);
       overflow: hidden; border-top: 6px solid var(--azul);
     }
@@ -30,6 +30,11 @@
     }
     form { padding: 20px 24px 28px; }
     h2 { font-size: 1.02rem; color: var(--azul); border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin: 22px 0 12px; }
+    .grupo-titulo {
+      font-size: 0.88rem; font-weight: 700; color: var(--azul);
+      background: #eef2f7; padding: 7px 10px; border-radius: 6px;
+      margin: 16px 0 8px; border-left: 4px solid var(--dorado);
+    }
     .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
     @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
     label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
@@ -41,10 +46,10 @@
     .espacio-row {
       display: flex; align-items: center; justify-content: space-between;
       gap: 10px; padding: 8px 10px; border: 1px solid #e2e8f0;
-      border-radius: 6px; margin-bottom: 8px; background: #f8fafc;
+      border-radius: 6px; margin-bottom: 6px; background: #f8fafc;
     }
     .espacio-row label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 500; cursor: pointer; flex: 1; }
-    .val-input { width: 150px !important; padding: 7px 10px !important; font-size: 0.88rem !important; }
+    .val-input { width: 155px !important; padding: 7px 10px !important; font-size: 0.88rem !important; }
     .val-input:disabled { background: #e2e8f0; opacity: 0.6; }
     @media (max-width: 520px) {
       .espacio-row { flex-direction: column; align-items: stretch; }
@@ -120,13 +125,13 @@
         <input type="text" id="domicilio" required placeholder="Ej.: Av. Güemes 450, B° Centro" />
       </div>
 
-      <h2>2. Título y Espacios Curriculares</h2>
+      <h2>2. Título, Cargos y Espacios Curriculares</h2>
       <div style="margin-bottom:14px;">
         <label for="titulo">Título/s docente/s, habilitante/s o supletorio/s que posee <span class="req">*</span></label>
         <input type="text" id="titulo" required placeholder="Ej.: Profesor de Matemática – UNSa" />
       </div>
 
-      <label style="margin-bottom:8px;">Marque los espacios para los que su título tiene incumbencia (opcionalmente indique su última valoración en Cuadro Regular) <span class="req">*</span></label>
+      <label style="margin-bottom:4px;">Marque los cargos o espacios para los que su título tiene incumbencia (opcionalmente indique su última valoración en Cuadro Regular) <span class="req">*</span></label>
       <div id="listaEspacios"></div>
 
       <button type="submit" id="btnEnviar">Enviar Declaración Jurada de Inscripción</button>
@@ -137,33 +142,75 @@
   <script>
     const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMx_m4AhxjEhAuiKUf3WfKa75y4PZ94vNImLB7vMkr5gNJnASrW0_D2lKAStypDvtG/exec';
 
-    const ESPACIOS = [
-      '(51) Lengua I',
-      '(49) Lengua Extranjera I',
-      '(107) Educación Física I',
-      '(104) Educación Artística I',
-      '(45) Geografía I',
-      '(47) Historia I',
-      '(43) Formación Ética y Ciudadana',
-      '(55) Matemática I',
-      '(1) Ciencias Biológicas I',
-      '(42) Fisicoquímica',
-      '(120) Tecnología',
-      '(667) Preceptor'
+    const GRUPOS_ESPACIOS = [
+      {
+        titulo: 'A. Cargos Directivos y de Apoyo',
+        items: [
+          '(660) Director',
+          '(661) Vicedirector',
+          '(667) Preceptor'
+        ]
+      },
+      {
+        titulo: 'B. Formación General – Ciclo Básico y Orientado',
+        items: [
+          'Lengua y Literatura',
+          'Matemática',
+          'Historia',
+          'Geografía',
+          'Formación Ética y Ciudadana',
+          'Biología',
+          'Física',
+          'Química',
+          'Educación Tecnológica',
+          'Educación Artística',
+          'Arte',
+          'Educación Física',
+          'Lengua Extranjera - Inglés',
+          'Filosofía',
+          'Psicología',
+          'Economía'
+        ]
+      },
+      {
+        titulo: 'C. Espacios Específicos – Bachiller en Informática',
+        items: [
+          'Aplicaciones para la Gestión de Oficinas I',
+          'Aplicaciones para la Gestión de Oficinas II',
+          'Tecnologías Informáticas de Comunicación',
+          'Diseño Multimedial',
+          'Programación Imperativa',
+          'Programación Orientada a Objetos',
+          'Sistemas de Procesamientos de Datos',
+          'Sistemas de Gestión de Bases de Datos',
+          'Laboratorio Informático',
+          'Proyecto de Investigación en Informática'
+        ]
+      }
     ];
 
     const contenedor = document.getElementById('listaEspacios');
-    ESPACIOS.forEach((esp, idx) => {
-      const div = document.createElement('div');
-      div.className = 'espacio-row';
-      div.innerHTML = `
-        <label>
-          <input type="checkbox" class="chk-esp" data-idx="${idx}" value="${esp}" />
-          <span>${esp}</span>
-        </label>
-        <input type="text" class="val-input" id="val-${idx}" placeholder="Valoración (opcional)" disabled />
-      `;
-      contenedor.appendChild(div);
+    let idxGlobal = 0;
+
+    GRUPOS_ESPACIOS.forEach(grupo => {
+      const tituloDiv = document.createElement('div');
+      tituloDiv.className = 'grupo-titulo';
+      tituloDiv.textContent = grupo.titulo;
+      contenedor.appendChild(tituloDiv);
+
+      grupo.items.forEach(esp => {
+        const idx = idxGlobal++;
+        const div = document.createElement('div');
+        div.className = 'espacio-row';
+        div.innerHTML = `
+          <label>
+            <input type="checkbox" class="chk-esp" data-idx="${idx}" value="${esp}" />
+            <span>${esp}</span>
+          </label>
+          <input type="text" class="val-input" id="val-${idx}" placeholder="Valoración (opcional)" disabled />
+        `;
+        contenedor.appendChild(div);
+      });
     });
 
     contenedor.addEventListener('change', (e) => {
@@ -206,7 +253,7 @@
 
       if (seleccionados.length === 0) {
         estado.className = 'err';
-        estado.textContent = 'Debe seleccionar al menos un espacio curricular.';
+        estado.textContent = 'Debe seleccionar al menos un cargo o espacio curricular.';
         estado.style.display = 'block';
         return;
       }
