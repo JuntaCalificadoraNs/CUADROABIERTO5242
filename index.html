@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inscripción Cuadro Abierto 2027 – Colegio Sec. N° 5242</title>
+  <style>
+    :root {
+      --azul: #0f2c59;
+      --dorado: #c5984b;
+      --fondo: #f4f6f9;
+      --texto: #1e293b;
+      --borde: #cbd5e1;
+      --error: #b91c1c;
+      --ok: #15803d;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { margin: 0; background: var(--fondo); color: var(--texto); padding: 16px; }
+    .card {
+      max-width: 760px; margin: 0 auto; background: #fff;
+      border-radius: 10px; box-shadow: 0 4px 16px rgba(0,0,0,.08);
+      overflow: hidden; border-top: 6px solid var(--azul);
+    }
+    header { background: var(--azul); color: #fff; padding: 22px 24px; }
+    header h1 { margin: 0 0 6px; font-size: 1.25rem; }
+    header p { margin: 0; font-size: 0.92rem; opacity: 0.92; }
+    .aviso {
+      background: #fef9c3; border-left: 4px solid var(--dorado);
+      padding: 12px 16px; margin: 18px 24px 0; font-size: 0.88rem; line-height: 1.45;
+    }
+    form { padding: 20px 24px 28px; }
+    h2 { font-size: 1.02rem; color: var(--azul); border-bottom: 1px solid #e2e8f0; padding-bottom: 6px; margin: 22px 0 12px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 600px) { .grid { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 4px; }
+    input[type="text"], input[type="email"], input[type="tel"], select, textarea {
+      width: 100%; padding: 10px 12px; border: 1px solid var(--borde);
+      border-radius: 6px; font-size: 0.95rem;
+    }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--azul); }
+    .espacio-row {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 10px; padding: 8px 10px; border: 1px solid #e2e8f0;
+      border-radius: 6px; margin-bottom: 8px; background: #f8fafc;
+    }
+    .espacio-row label { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 500; cursor: pointer; flex: 1; }
+    .val-input { width: 150px !important; padding: 7px 10px !important; font-size: 0.88rem !important; }
+    .val-input:disabled { background: #e2e8f0; opacity: 0.6; }
+    @media (max-width: 520px) {
+      .espacio-row { flex-direction: column; align-items: stretch; }
+      .val-input { width: 100% !important; }
+    }
+    button[type="submit"] {
+      width: 100%; margin-top: 22px; padding: 13px;
+      background: var(--azul); color: #fff; font-size: 1rem; font-weight: 600;
+      border: none; border-radius: 6px; cursor: pointer;
+    }
+    button[type="submit"]:hover { background: #163a70; }
+    button:disabled { opacity: 0.65; cursor: not-allowed; }
+    #estado { margin-top: 16px; padding: 12px 14px; border-radius: 6px; display: none; font-size: 0.93rem; }
+    #estado.ok { display: block; background: #dcfce7; color: var(--ok); border: 1px solid #86efac; }
+    #estado.err { display: block; background: #fee2e2; color: var(--error); border: 1px solid #fca5a5; }
+    .req { color: var(--error); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <header>
+      <h1>Cuadro Abierto 2027 – Colegio Secundario N° 5242 (Cerrillos)</h1>
+      <p>Junta Calificadora de Méritos y Disciplina – Nivel Secundario y sus Modalidades | Provincia de Salta</p>
+    </header>
+
+    <div class="aviso">
+      <strong>ATENCIÓN:</strong> Todo lo declarado reviste carácter de <strong>DECLARACIÓN JURADA</strong>. Controle sus datos antes de enviar. Se recibe <strong>un solo envío por DNI</strong> hasta el <strong>05 de febrero de 2027 (23:59 hs)</strong>. Los cuadros se publicarán en <strong>edusalta.gov.ar</strong>.
+    </div>
+
+    <form id="formInscripcion">
+      <h2>1. Datos Personales y de Contacto</h2>
+      <div class="grid">
+        <div>
+          <label for="apellido">Apellido/s completos <span class="req">*</span></label>
+          <input type="text" id="apellido" required placeholder="Ej.: PÉREZ" />
+        </div>
+        <div>
+          <label for="nombre">Nombre/s completos <span class="req">*</span></label>
+          <input type="text" id="nombre" required placeholder="Ej.: JUAN CARLOS" />
+        </div>
+        <div>
+          <label for="dni">DNI (sin puntos ni espacios) <span class="req">*</span></label>
+          <input type="text" id="dni" required inputmode="numeric" pattern="^[0-9]{7,8}$" placeholder="Ej.: 32456789" />
+        </div>
+        <div>
+          <label for="telefono">Teléfono (WhatsApp) <span class="req">*</span></label>
+          <input type="tel" id="telefono" required placeholder="Ej.: 3874123456" />
+        </div>
+        <div>
+          <label for="correo">Correo electrónico <span class="req">*</span></label>
+          <input type="email" id="correo" required placeholder="Ej.: docente@gmail.com" />
+        </div>
+        <div>
+          <label for="localidad">Localidad de residencia <span class="req">*</span></label>
+          <select id="localidad" required>
+            <option value="">Seleccione...</option>
+            <option>Cerrillos</option>
+            <option>La Merced</option>
+            <option>San Agustín</option>
+            <option>Salta Capital</option>
+            <option>Rosario de Lerma</option>
+            <option>Campo Quijano</option>
+            <option>El Carril</option>
+            <option>Chicoana</option>
+            <option>Otra localidad</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label for="domicilio">Domicilio actual (Calle, N°, Barrio/Manzana) <span class="req">*</span></label>
+        <input type="text" id="domicilio" required placeholder="Ej.: Av. Güemes 450, B° Centro" />
+      </div>
+
+      <h2>2. Título y Espacios Curriculares</h2>
+      <div style="margin-bottom:14px;">
+        <label for="titulo">Título/s docente/s, habilitante/s o supletorio/s que posee <span class="req">*</span></label>
+        <input type="text" id="titulo" required placeholder="Ej.: Profesor de Matemática – UNSa" />
+      </div>
+
+      <label style="margin-bottom:8px;">Marque los espacios para los que su título tiene incumbencia (opcionalmente indique su última valoración en Cuadro Regular) <span class="req">*</span></label>
+      <div id="listaEspacios"></div>
+
+      <button type="submit" id="btnEnviar">Enviar Declaración Jurada de Inscripción</button>
+      <div id="estado"></div>
+    </form>
+  </div>
+
+  <script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwMx_m4AhxjEhAuiKUf3WfKa75y4PZ94vNImLB7vMkr5gNJnASrW0_D2lKAStypDvtG/exec';
+
+    const ESPACIOS = [
+      '(51) Lengua I',
+      '(49) Lengua Extranjera I',
+      '(107) Educación Física I',
+      '(104) Educación Artística I',
+      '(45) Geografía I',
+      '(47) Historia I',
+      '(43) Formación Ética y Ciudadana',
+      '(55) Matemática I',
+      '(1) Ciencias Biológicas I',
+      '(42) Fisicoquímica',
+      '(120) Tecnología',
+      '(667) Preceptor'
+    ];
+
+    const contenedor = document.getElementById('listaEspacios');
+    ESPACIOS.forEach((esp, idx) => {
+      const div = document.createElement('div');
+      div.className = 'espacio-row';
+      div.innerHTML = `
+        <label>
+          <input type="checkbox" class="chk-esp" data-idx="${idx}" value="${esp}" />
+          <span>${esp}</span>
+        </label>
+        <input type="text" class="val-input" id="val-${idx}" placeholder="Valoración (opcional)" disabled />
+      `;
+      contenedor.appendChild(div);
+    });
+
+    contenedor.addEventListener('change', (e) => {
+      if (e.target.classList.contains('chk-esp')) {
+        const inputVal = document.getElementById('val-' + e.target.dataset.idx);
+        inputVal.disabled = !e.target.checked;
+        if (!e.target.checked) inputVal.value = '';
+      }
+    });
+
+    document.getElementById('formInscripcion').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const estado = document.getElementById('estado');
+      const btn = document.getElementById('btnEnviar');
+      estado.style.display = 'none';
+
+      const seleccionados = [];
+      document.querySelectorAll('.chk-esp:checked').forEach(chk => {
+        seleccionados.push({
+          nombre: chk.value,
+          valoracion: document.getElementById('val-' + chk.dataset.idx).value.trim()
+        });
+      });
+
+      if (seleccionados.length === 0) {
+        estado.className = 'err';
+        estado.textContent = 'Debe seleccionar al menos un espacio curricular.';
+        estado.style.display = 'block';
+        return;
+      }
+
+      const payload = {
+        apellido: document.getElementById('apellido').value,
+        nombre: document.getElementById('nombre').value,
+        dni: document.getElementById('dni').value,
+        telefono: document.getElementById('telefono').value,
+        correo: document.getElementById('correo').value,
+        localidad: document.getElementById('localidad').value,
+        domicilio: document.getElementById('domicilio').value,
+        titulo: document.getElementById('titulo').value,
+        espacios: seleccionados
+      };
+
+      btn.disabled = true;
+      btn.textContent = 'Verificando y registrando...';
+
+      try {
+        const res = await fetch(SCRIPT_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        const json = await res.json();
+
+        if (json.ok) {
+          estado.className = 'ok';
+          estado.innerHTML = `<strong>¡Inscripción registrada con éxito!</strong><br>${json.mensaje}<br>Comprobante de referencia: <strong>${json.comprobante}</strong>`;
+          e.target.reset();
+          document.querySelectorAll('.val-input').forEach(i => i.disabled = true);
+        } else {
+          estado.className = 'err';
+          estado.textContent = json.error || 'No se pudo registrar la inscripción.';
+        }
+      } catch (err) {
+        estado.className = 'err';
+        estado.textContent = 'Error de conexión al enviar el formulario. Intente nuevamente.';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Enviar Declaración Jurada de Inscripción';
+        estado.style.display = 'block';
+      }
+    });
+  </script>
+</body>
+</html>
